@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { type } from "os";
 
 const userSchema = new mongoose.Schema({
   name:{
@@ -30,8 +31,17 @@ const userSchema = new mongoose.Schema({
     type:mongoose.Schema.ObjectId,
     ref: "Courses"
 
-  }]
-
+  }],
+  resetOtp:{
+    type:String
+  },
+  otpExpires:{
+    type:Date
+  },
+  isOtpVerified:{
+    type:Boolean,
+    default:false
+  }
 },{timestamps:true})
 
 const User = mongoose.model('User',userSchema)

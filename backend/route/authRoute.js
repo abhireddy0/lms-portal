@@ -1,11 +1,15 @@
 import express from "express"
-import { login, logout, Signup } from "../controller/authController.js"
-
+import { googleAuth, login, logOut, resetPassword, sendOtp, signUp, verifyOtp, } from "../controller/authController.js"
 
 const authRouter = express.Router()
 
-authRouter.post("/signup",Signup)
+authRouter.post("/signup",signUp)
 authRouter.post("/login",login)
-authRouter.get("/logout",logout)
+authRouter.get("/logout",logOut)
+authRouter.post("/googleauth",googleAuth )
+
+authRouter.post("/sendotp",sendOtp)
+authRouter.post("/verifyotp",verifyOtp)
+authRouter.post("/resetpassword",resetPassword)
 
 export default authRouter

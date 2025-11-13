@@ -27,12 +27,9 @@ function App() {
           path="/prof"
           element={userData ? <Prof /> : <Navigate to={"/signup"} />}
         />
-        <Route
-          path="/forget"
-          element={userData ? <ForgetPassword /> : <Navigate to={"/forget"} />}
-        />
-  
+          <Route path="/forget" element={<ForgetPassword />} />
 
+   
       </Routes>
     </>
   );

@@ -4,11 +4,13 @@ import google from "../assets/google.jpg";
 import { IoEyeOutline, IoEye } from "react-icons/io5";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { serverUrl } from "../App";
+import { serverUrl } from "../axios/server"
 import { toast } from "react-toastify";
 import { ClipLoader } from "react-spinners";
 import { useDispatch } from "react-redux";
 import { setUserData } from "../redux/userSlice";
+import { signInWithPopup } from "firebase/auth";
+import { auth, provider } from "../../utils/firebase";
 
 function Signup() {
   const [show, setShow] = useState(false);
@@ -37,7 +39,29 @@ function Signup() {
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+
+
+
+const googleSignUp =async  ()=>{
+  try {  
+    const response = await signInWithPopup(auth,provider)
+let user = response.user
+let name = user.displayName
+let email = user.email
+const result = await axios.post(serverUrl + "/api/auth/googleauth",{name,email,role}, {withCredentials:true} )
+    dispatch(setUserData(result.data));
+    navigate("/");
+    toast.success("Signup successfully");
+
+  } catch (error) {
+   toast.error(error.response.data.message)
+    
+  }
+} 
+
+
 
   return (
     <div className="bg-[#dddbdb] w-screen h-screen flex items-center justify-center">
@@ -145,6 +169,7 @@ function Signup() {
               type="button"
               aria-label="Continue with Google"
               className="w-[80%] h-[44px] mt-2 bg-white border border-[#e7e6e6] rounded-lg flex items-center justify-center gap-3 hover:border-black/60 active:scale-[.99] transition"
+              onClick={googleSignUp}
             >
               <img src={google} alt="Google" className="w-[22px] h-[22px] object-contain" />
               <span className="text-[15px] text-neutral-700 font-medium">
@@ -173,3 +198,5 @@ function Signup() {
 }
 
 export default Signup;
+
+

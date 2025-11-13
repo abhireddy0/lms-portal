@@ -5,7 +5,7 @@ import { GiHamburgerMenu, GiSplitCross } from "react-icons/gi";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { serverUrl } from "../App";
+import { serverUrl } from "../axios/server"
 import { setUserData } from "../redux/userSlice";
 import { toast } from "react-toastify";
 
@@ -18,7 +18,7 @@ function Nav() {
 
   const handleLogout = async () => {
     try {
-      await axios.get(serverUrl + "/api/AUTH/logout", { withCredentials: true });
+      await axios.get(serverUrl + "/api/auth/logout", { withCredentials: true });
       dispatch(setUserData(null));
       toast.success("Logout Successfully");
       setShow(false);
